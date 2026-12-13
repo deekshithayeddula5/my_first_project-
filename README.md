@@ -91,3 +91,14 @@ An enterprise-grade, realistic officer screening dashboard designed for law-enfo
 ## ⚖️ Hackathon Prototype Disclaimer
 
 > **Note on Prototype Status**: This application is a frontend demonstration prototype built for academic and hackathon evaluation. All document classification, OCR recognition, risk scores, and anomaly detections are generated via simulated client-side logic. The application **does not** claim connection to live civil registries, law-enforcement databases, or official government APIs.
+> 
+---
+
+## Live Demo
+
+🚀 [View VERIDOC AI Website](https://ai-fake-identity-document-screening.netlify.app/)
+
+## Deployment
+
+Hosted on Netlify.
+

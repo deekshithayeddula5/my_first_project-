@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-Based Fake Identity & Document Screening System - Enterprise Officer Verification Dashboard (Prototype)">
+  <title>VeriDoc AI | Identity & Document Screening System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231e3a8a'><path d='M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 4a3 3 0 110 6 3 3 0 010-6zm5 11.1c-1.37-1.12-3.1-1.8-5-1.8s-3.63.68-5 1.8c-.85-.9-1.5-1.99-1.86-3.2 2.05-1.52 4.39-2.3 6.86-2.3s4.81.78 6.86 2.3c-.36 1.21-1.01 2.3-1.86 3.2z'/></svg>">
+</head>
+<body class="dashboard-body">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Main Container -->
+  <div class="app-layout">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="appSidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-shield">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">VERIDOC <span class="brand-accent">AI</span></span>
+          <span class="brand-subtitle">Document Screening Portal</span>
+        </div>
+        <button id="closeSidebarBtn" class="close-sidebar-btn" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <!-- Clearance / System Status Chip -->
+      <div class="sidebar-status-box">
+        <div class="status-indicator-row">
+          <span class="status-dot pulse-green"></span>
+          <span class="status-text">SYSTEM OPERATIONAL</span>
+        </div>
+        <div class="status-meta">Terminal #A2 • Station Alpha</div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="sidebar-menu">
+        <div class="menu-heading">CORE OPERATIONS</div>
+        <a href="#dashboard" class="nav-item active" data-view="dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#verify" class="nav-item" data-view="verify">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span>Document Verification</span>
+          <span class="nav-badge-pill">Live</span>
+        </a>
+        <a href="#history" class="nav-item" data-view="history">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span>Verification History</span>
+          <span id="sidebarHistoryBadge" class="nav-counter">12</span>
+        </a>
+
+        <div class="menu-heading">INTELLIGENCE &amp; AUDIT</div>
+        <a href="#reports" class="nav-item" data-view="reports">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span>Reports &amp; Analytics</span>
+        </a>
+        <a href="#settings" class="nav-item" data-view="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>System Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Prototype Notice -->
+      <div class="sidebar-footer">
+        <div class="prototype-tag-box">
+          <div class="prototype-tag-header">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>HACKATHON DEMO</span>
+          </div>
+          <p class="prototype-tag-desc">Simulated AI screening model. Not connected to live government databases.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper">
+
+      <!-- TOP NAVIGATION BAR -->
+      <header class="top-nav">
+        <div class="top-nav-left">
+          <button id="toggleSidebarBtn" class="menu-toggle-btn" aria-label="Toggle Navigation">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="project-identity">
+            <h1 class="project-title">AI-Based Fake Identity &amp; Document Screening System</h1>
+            <span class="system-environment-badge">OFFICER CONSOLE • SIMULATED EVALUATION</span>
+          </div>
+        </div>
+
+        <div class="top-nav-right">
+          <!-- Global Search -->
+          <div class="global-search-container">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="globalSearchInput" placeholder="Search applicant, doc ID, or number..." autocomplete="off">
+            <div id="searchResultsDropdown" class="search-dropdown hidden"></div>
+          </div>
+
+          <!-- Live Clock -->
+          <div class="live-clock" title="System Coordinated Universal Time">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span id="liveClockText">--:--:-- UTC</span>
+          </div>
+
+          <!-- Notifications Bell -->
+          <div class="notifications-wrapper">
+            <button id="notificationsBtn" class="icon-button" aria-label="Notifications" title="Security Alerts">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <span id="notifBadge" class="notification-dot">3</span>
+            </button>
+            <div id="notificationsDropdown" class="notifications-dropdown hidden">
+              <div class="dropdown-header">
+                <span class="dropdown-title">Screening Alerts &amp; Logs</span>
+                <button id="markAllReadBtn" class="link-btn">Mark read</button>
+              </div>
+              <div id="notifList" class="dropdown-content">
+                <!-- Injected via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Officer Profile Pill -->
+          <div class="officer-profile-pill">
+            <div class="officer-avatar">JC</div>
+            <div class="officer-meta">
+              <span class="officer-name">Off. J. Vance</span>
+              <span class="officer-badge">ID: #BDR-7842</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- VIEW CONTAINER -->
+      <main class="content-container">
+
+        <!-- ============================================== -->
+        <!-- VIEW 1: DASHBOARD OVERVIEW -->
+        <!-- ============================================== -->
+        <section id="viewDashboard" class="page-view active">
+          <!-- Page Header -->
+          <div class="page-header-row">
+            <div>
+              <h2 class="view-heading">Screening Operations Dashboard</h2>
+              <p class="view-subheading">Real-time overview of identity credentials screened across checkpoint intake channels.</p>
+            </div>
+            <div class="page-action-row">
+              <button class="btn btn-outline" id="dashExportReportBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Export Summary
+              </button>
+              <button class="btn btn-primary" id="dashNewVerifyBtn">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Verification
+              </button>
+            </div>
+          </div>
+
+          <!-- Prototype Disclaimer Banner -->
+          <div class="disclaimer-banner">
+            <div class="disclaimer-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            </div>
+            <div class="disclaimer-body">
+              <strong>Simulated Demonstration Prototype:</strong> This interface is an officer-assisted screening demonstration. Risk scores, OCR extractions, and anomaly predictions are generated via simulated frontend algorithmic models. It does not access or alter real civil registries.
+            </div>
+          </div>
+
+          <!-- KPI OVERVIEW STATS CARDS -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Documents Processed</span>
+                <div class="metric-icon-badge icon-navy">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                </div>
+              </div>
+              <div class="metric-value-row">
+                <span id="statProcessed" class="metric-value">1,284</span>
+                <span class="trend-pill trend-up">+14 today</span>
+              </div>
+              <div class="metric-footer-text">Total identity scans in session database</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Verified (Clean)</span>
+                <div class="metric-icon-badge icon-emerald">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+              </div>
+              <div class="metric-value-row">
+                <span id="statVerified" class="metric-value">1,048</span>
+                <span class="trend-pill trend-emerald" id="statVerifiedRate">81.6%</span>
+              </div>
+              <div class="metric-footer-text">Low risk score (&lt; 30) passed all checks</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Flagged (High Risk)</span>
+                <div class="metric-icon-badge icon-crimson">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+              </div>
+              <div class="metric-value-row">
+                <span id="statFlagged" class="metric-value">94</span>
+                <span class="trend-pill trend-crimson" id="statFlaggedRate">7.3%</span>
+              </div>
+              <div class="metric-footer-text">Tampering, font spoofing or facial mismatch</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Pending Manual Review</span>
+                <div class="metric-icon-badge icon-amber">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+              </div>
+              <div class="metric-value-row">
+                <span id="statPending" class="metric-value">142</span>
+                <span class="trend-pill trend-amber" id="statPendingRate">11.1%</span>
+              </div>
+              <div class="metric-footer-text">Ambiguous OCR, glare, or near-expiry date</div>
+            </div>
+          </div>
+
+          <!-- QUICK ACTIONS & SYSTEM HIGHLIGHTS -->
+          <div class="dash-quick-row">
+            <div class="quick-notice-box">
+              <div class="quick-notice-header">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>PRIORITY SCREENING NOTICE:</span>
+              </div>
+              <span class="quick-notice-text">Altered birth-year tampering pattern detected on multiple Schengen Visas in Terminal 2 intake. Maintain heightened scrutiny for font kerning discrepancies.</span>
+            </div>
+            <div class="quick-filter-actions">
+              <button class="filter-pill active" data-dashfilter="all">All Documents</button>
+              <button class="filter-pill" data-dashfilter="flagged">Flagged Only</button>
+              <button class="filter-pill" data-dashfilter="pending">Review Queue</button>
+            </div>
+          </div>
+
+          <!-- RECENT VERIFICATION TABLE -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Recent Verification Queue</h3>
+                <span class="panel-subtitle">Latest identity documents analyzed by simulated screening engine</span>
+              </div>
+              <div class="panel-header-controls">
+                <button class="btn btn-sm btn-outline" id="refreshRecentBtn" title="Refresh Table">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                  Refresh
+                </button>
+                <a href="#history" class="btn btn-sm btn-secondary" data-view="history">View All History &rarr;</a>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="recentVerificationsTable">
+                <thead>
+                  <tr>
+                    <th>Document ID</th>
+                    <th>Document Type</th>
+                    <th>Applicant Name</th>
+                    <th>Verification Status</th>
+                    <th>Risk Score</th>
+                    <th>Timestamp</th>
+                    <th>Officer Decision</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTableBody">
+                  <!-- Populated by script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 2: DOCUMENT VERIFICATION (CORE WORKFLOW) -->
+        <!-- ============================================== -->
+        <section id="viewVerify" class="page-view">
+          <div class="page-header-row">
+            <div>
+              <h2 class="view-heading">Document Intake &amp; AI Verification</h2>
+              <p class="view-subheading">Upload a physical credential scan or select a pre-configured scenario to run the simulated 9-stage screening pipeline.</p>
+            </div>
+            <div class="page-action-row">
+              <button class="btn btn-outline" id="clearVerifyFormBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                Reset Form
+              </button>
+            </div>
+          </div>
+
+          <!-- QUICK SCENARIO PRESETS BAR (Hackathon Hero) -->
+          <div class="presets-container">
+            <div class="presets-header">
+              <span class="preset-label-bold">QUICK TEST PRESETS:</span>
+              <span class="preset-subtext">Click any scenario below to immediately load sample document telemetry and run verification:</span>
+            </div>
+            <div class="preset-buttons-group">
+              <button class="preset-btn" data-preset="valid_passport">
+                <span class="preset-dot green"></span>
+                <strong>Valid Passport</strong>
+                <span class="preset-tag">Low Risk (8/100)</span>
+              </button>
+              <button class="preset-btn" data-preset="tampered_id">
+                <span class="preset-dot red"></span>
+                <strong>Tampered National ID</strong>
+                <span class="preset-tag">Altered DOB / Font Mismatch</span>
+              </button>
+              <button class="preset-btn" data-preset="fake_visa">
+                <span class="preset-dot red"></span>
+                <strong>Counterfeit Visa</strong>
+                <span class="preset-tag">MRZ Hash Fail / Bad Seal</span>
+              </button>
+              <button class="preset-btn" data-preset="expired_doc">
+                <span class="preset-dot orange"></span>
+                <strong>Expired Credential</strong>
+                <span class="preset-tag">Needs Review / Expired</span>
+              </button>
+              <button class="preset-btn" data-preset="low_quality">
+                <span class="preset-dot orange"></span>
+                <strong>Blur / Glare Obstruction</strong>
+                <span class="preset-tag">Partial OCR Confidence</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- INTAKE & UPLOAD CARD -->
+          <div class="panel-card" id="intakeCard">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">1. Document Intake Configuration</h3>
+                <span class="panel-subtitle">Select credential specification and upload high-resolution scan</span>
+              </div>
+              <div class="intake-step-badge">STAGE 1 OF 3</div>
+            </div>
+
+            <div class="intake-form-grid">
+              <!-- Document Type Selection -->
+              <div class="form-group">
+                <label class="form-label" for="docTypeSelect">Document Classification</label>
+                <div class="doc-type-pills" id="docTypeSelector">
+                  <button type="button" class="type-pill active" data-type="Passport">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><line x1="15" y1="8" x2="17" y2="8"></line><line x1="15" y1="12" x2="17" y2="12"></line><line x1="7" y1="16" x2="17" y2="16"></line></svg>
+                    Passport
+                  </button>
+                  <button type="button" class="type-pill" data-type="Visa">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    Visa
+                  </button>
+                  <button type="button" class="type-pill" data-type="Government ID">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    Government ID
+                  </button>
+                </div>
+              </div>
+
+              <!-- Intake Channel / Checkpoint -->
+              <div class="form-group">
+                <label class="form-label" for="intakeChannelSelect">Intake Terminal / Checkpoint</label>
+                <select id="intakeChannelSelect" class="form-select">
+                  <option value="Station-Alpha-T2">Station Alpha • Terminal 2 (Air Border)</option>
+                  <option value="Station-Bravo-Gate4">Station Bravo • Gate 4 (Immigration Intake)</option>
+                  <option value="Mobile-Unit-7">Mobile Officer Unit #7 (Secondary Screening)</option>
+                  <option value="Consular-Desk-East">Consular Remote Desk East</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- DRAG & DROP UPLOAD ZONE -->
+            <div id="dropZone" class="upload-dropzone">
+              <input type="file" id="fileInput" class="file-input-hidden" accept="image/jpeg,image/png,image/webp,application/pdf">
+              
+              <div class="dropzone-inner" id="dropzoneEmptyState">
+                <div class="dropzone-icon-box">
+                  <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <div class="dropzone-text">
+                  <p class="dropzone-primary-text">Drag &amp; drop document scan here, or <button type="button" class="browse-link" id="browseFilesBtn">Browse Files</button></p>
+                  <p class="dropzone-secondary-text">Supported: JPG, PNG, WEBP, PDF • Maximum file size: 10 MB • 300+ DPI recommended</p>
+                </div>
+                <div class="dropzone-badge-row">
+                  <span class="spec-badge">MRZ Auto-Detect</span>
+                  <span class="spec-badge">ELA Tamper Scan</span>
+                  <span class="spec-badge">Biometric Alignment</span>
+                </div>
+              </div>
+
+              <!-- FILE LOADED PREVIEW CONTAINER -->
+              <div id="fileLoadedState" class="file-loaded-state hidden">
+                <div class="loaded-file-meta-bar">
+                  <div class="loaded-file-info">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    <div>
+                      <span id="loadedFileName" class="loaded-file-name">document_scan_highres.jpg</span>
+                      <span id="loadedFileSize" class="loaded-file-size">1.8 MB • image/jpeg</span>
+                    </div>
+                  </div>
+                  <div class="loaded-actions">
+                    <button type="button" class="btn btn-sm btn-outline" id="replaceFileBtn">Replace File</button>
+                  </div>
+                </div>
+
+                <!-- Live Document Canvas Preview -->
+                <div class="preview-stage-container">
+                  <div class="preview-toolbar">
+                    <div class="toolbar-left">
+                      <span class="toolbar-title">Document Inspection Preview</span>
+                      <span class="preset-source-tag" id="previewSourceTag">Sample Preset Loaded</span>
+                    </div>
+                    <div class="toolbar-right">
+                      <button type="button" class="tool-btn" id="zoomOutBtn" title="Zoom Out">-</button>
+                      <span id="zoomLevelText" class="zoom-indicator">100%</span>
+                      <button type="button" class="tool-btn" id="zoomInBtn" title="Zoom In">+</button>
+                      <button type="button" class="tool-btn" id="resetZoomBtn" title="Reset View">Reset</button>
+                      <button type="button" class="tool-btn active-tool" id="toggleHeatmapBtn" title="Toggle Anomaly Heatmap">
+                        <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a10 10 0 0 1 10 10"></path></svg>
+                        Tamper Overlay
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="document-viewport" id="docViewport">
+                    <div class="document-render-canvas" id="docRenderCanvas">
+                      <!-- Dynamic SVG / Image will be rendered here -->
+                      <img id="uploadedImageTag" class="uploaded-image-preview hidden" alt="Uploaded Document">
+                      <div id="svgDocumentTarget" class="svg-document-target"></div>
+                      <div id="tamperOverlayLayer" class="tamper-overlay-layer hidden">
+                        <!-- Tamper bounding boxes injected via JS -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload Progress Bar (when file is uploaded) -->
+            <div id="uploadProgressBarContainer" class="upload-progress-wrapper hidden">
+              <div class="progress-info-row">
+                <span class="progress-status-label" id="uploadStatusLabel">Uploading &amp; Buffering High-Res Scan...</span>
+                <span class="progress-percent" id="uploadPercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="uploadProgressFill"></div>
+              </div>
+            </div>
+
+            <!-- START VERIFICATION BUTTON ROW -->
+            <div class="verification-submit-bar">
+              <div class="disclaimer-footnote">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span>Clicking Start Verification runs a 9-stage simulated AI screening pipeline.</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="startVerificationBtn" disabled>
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                <span>Start Verification Pipeline</span>
+              </button>
+            </div>
+          </div>
+
+
+          <!-- ============================================== -->
+          <!-- 9-STAGE VERIFICATION FLOW ANIMATED STEPPER -->
+          <!-- ============================================== -->
+          <div id="pipelineProgressCard" class="panel-card hidden">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">2. Simulated AI Screening Pipeline Execution</h3>
+                <span class="panel-subtitle" id="pipelineCurrentStageText">Initializing verification worker threads...</span>
+              </div>
+              <div class="pipeline-overall-percent" id="pipelineOverallPercent">0%</div>
+            </div>
+
+            <!-- Global Pipeline Progress Bar -->
+            <div class="pipeline-track">
+              <div class="pipeline-bar" id="pipelineMainBar"></div>
+            </div>
+
+            <!-- 9 Detailed Stages Visual Grid -->
+            <div class="stages-grid" id="stagesContainer">
+              <div class="stage-item" data-step="1">
+                <div class="stage-marker"><span class="step-num">1</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Document Preprocessing</div>
+                  <div class="stage-desc">Geometry alignment &amp; boundary cropping</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="2">
+                <div class="stage-marker"><span class="step-num">2</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Image Quality Enhancement</div>
+                  <div class="stage-desc">Contrast normalization &amp; glare reduction</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="3">
+                <div class="stage-marker"><span class="step-num">3</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">OCR &amp; Field Extraction</div>
+                  <div class="stage-desc">Multi-lingual text transcription</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="4">
+                <div class="stage-marker"><span class="step-num">4</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">MRZ Parsing</div>
+                  <div class="stage-desc">ICAO Doc 9303 checksum computation</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="5">
+                <div class="stage-marker"><span class="step-num">5</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Field Cross-Validation</div>
+                  <div class="stage-desc">OCR vs MRZ text parity comparison</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="6">
+                <div class="stage-marker"><span class="step-num">6</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Expiry &amp; Rule Validation</div>
+                  <div class="stage-desc">Date logic &amp; jurisdictional rules</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="7">
+                <div class="stage-marker"><span class="step-num">7</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Tamper / Anomaly Detection</div>
+                  <div class="stage-desc">Error Level Analysis &amp; font consistency</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="8">
+                <div class="stage-marker"><span class="step-num">8</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Face Verification</div>
+                  <div class="stage-desc">Biometric photo parity &amp; morph detection</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+
+              <div class="stage-item" data-step="9">
+                <div class="stage-marker"><span class="step-num">9</span></div>
+                <div class="stage-info">
+                  <div class="stage-name">Risk Assessment</div>
+                  <div class="stage-desc">Explainable weighted risk synthesis</div>
+                </div>
+                <div class="stage-status-badge">Waiting</div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- ============================================== -->
+          <!-- 3. VERIFICATION RESULTS & EXPLAINABLE RISK -->
+          <!-- ============================================== -->
+          <div id="resultsSection" class="results-wrapper hidden">
+
+            <!-- Result Status Header Card -->
+            <div class="result-status-card" id="resultStatusCard">
+              <div class="result-header-left">
+                <div class="status-badge-hero" id="resultHeroBadge">
+                  <span class="hero-dot"></span>
+                  <span id="resultHeroText">VERIFIED</span>
+                </div>
+                <div class="result-meta-block">
+                  <div class="result-doc-title">
+                    <span id="resDocType">Passport</span> • <span id="resDocId" class="mono-text">DOC-2026-8819</span>
+                  </div>
+                  <div class="result-timestamp-line">
+                    Screened on <span id="resTimestamp">2026-09-26 12:45:00 UTC</span> • Engine: <span class="mono-text">Sentinel-Core v3.2-sim</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-header-right">
+                <div class="simulated-label-tag">SIMULATED AI ASSESSMENT</div>
+                <button type="button" class="btn btn-sm btn-outline" id="printReportBtn">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Print Report
+                </button>
+              </div>
+            </div>
+
+            <!-- EXPLAINABLE RISK SCORE & FACTOR BREAKDOWN -->
+            <div class="risk-overview-grid">
+              <!-- Left: Risk Score Dial / Gauge -->
+              <div class="panel-card risk-dial-card">
+                <h4 class="card-inner-title">Simulated Risk Score</h4>
+                <div class="risk-score-display">
+                  <div class="score-circle-wrapper">
+                    <svg class="score-gauge" viewBox="0 0 120 120">
+                      <circle class="score-gauge-bg" cx="60" cy="60" r="50"></circle>
+                      <circle id="scoreGaugeFill" class="score-gauge-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="100"></circle>
+                    </svg>
+                    <div class="score-center-text">
+                      <span id="riskScoreNumber" class="score-number">14</span>
+                      <span class="score-max">/ 100</span>
+                    </div>
+                  </div>
+                  <div class="score-classification">
+                    <span id="riskLevelBadge" class="badge-pill badge-green">LOW RISK</span>
+                    <p id="riskLevelSummary" class="score-explanation">No critical structural, cryptographic, or biometric tampering identified.</p>
+                  </div>
+                </div>
+                <div class="risk-threshold-scale">
+                  <div class="scale-label"><span>0 (Clean)</span><span>35 (Review)</span><span>70 (Flagged)</span><span>100</span></div>
+                  <div class="scale-bar">
+                    <div class="scale-segment green"></div>
+                    <div class="scale-segment orange"></div>
+                    <div class="scale-segment red"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: Explainable Factor Breakdown -->
+              <div class="panel-card risk-factors-card">
+                <div class="factors-header">
+                  <div>
+                    <h4 class="card-inner-title">Explainable Risk Factors</h4>
+                    <span class="card-inner-sub">Algorithmic rationale for simulated assessment score</span>
+                  </div>
+                  <span class="factor-confidence-badge">Confidence: <strong id="modelConfidenceText">96.8%</strong></span>
+                </div>
+
+                <div class="factors-list" id="factorsListContainer">
+                  <!-- Injected dynamically via script.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- DETAILED VERIFICATION SUB-SYSTEM CHECKS (6 Cards) -->
+            <div class="checks-summary-grid">
+              <div class="check-card" id="chkAuthenticity">
+                <div class="check-card-header">
+                  <span class="check-title">Document Authenticity</span>
+                  <span class="check-badge pass">PASS</span>
+                </div>
+                <p class="check-desc">Substrate, layout dimensions, security guilloche patterns match template specification.</p>
+              </div>
+
+              <div class="check-card" id="chkOCRQuality">
+                <div class="check-card-header">
+                  <span class="check-title">OCR Transcription</span>
+                  <span class="check-badge pass">PASS</span>
+                </div>
+                <p class="check-desc">Legibility score 98.4%. Clear field contrast and consistent optical glyph alignment.</p>
+              </div>
+
+              <div class="check-card" id="chkFieldConsistency">
+                <div class="check-card-header">
+                  <span class="check-title">Field Cross-Validation</span>
+                  <span class="check-badge pass">PASS</span>
+                </div>
+                <p class="check-desc">Visual alphanumeric text correlates 100% with machine-readable zone (MRZ).</p>
+              </div>
+
+              <div class="check-card" id="chkExpiry">
+                <div class="check-card-header">
+                  <span class="check-title">Expiry &amp; Rule Check</span>
+                  <span class="check-badge pass">PASS</span>
+                </div>
+                <p class="check-desc">Credential is within active validity window. Issue date precedes expiry date.</p>
+              </div>
+
+              <div class="check-card" id="chkTamper">
+                <div class="check-card-header">
+                  <span class="check-title">Tamper / Anomaly ELA</span>
+                  <span class="check-badge pass">PASS</span>
+                </div>
+                <p class="check-desc">Error Level Analysis indicates uniform compression gradient without splicing.</p>
+              </div>
+
+              <div class="check-card" id="chkFace">
+                <div class="check-card-header">
+                  <span class="check-title">Biometric Face Check</span>
+                  <span class="check-badge pass">PASS</span>
+                </div>
+                <p class="check-desc">Primary photo matches secondary ghost watermark. Biometric confidence 97.2%.</p>
+              </div>
+            </div>
+
+            <!-- OCR EXTRACTED FIELDS & DOCUMENT VISUAL COMPARISON -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Extracted OCR Metadata vs Document Scan</h3>
+                  <span class="panel-subtitle">Review extracted biographical attributes side-by-side with original credential scan</span>
+                </div>
+                <div class="mrz-status-pill" id="mrzStatusPill">MRZ CHECKSUM: VALID</div>
+              </div>
+
+              <div class="ocr-comparison-grid">
+                <!-- Left: Extracted Field Table -->
+                <div class="ocr-fields-column">
+                  <div class="fields-table-wrapper">
+                    <table class="fields-table">
+                      <tbody>
+                        <tr>
+                          <td class="field-label">Full Name</td>
+                          <td class="field-value" id="ocrFullName">Sarah Jenkins</td>
+                          <td class="field-status"><span class="badge-tag tag-pass">Match</span></td>
+                        </tr>
+                        <tr>
+                          <td class="field-label">Date of Birth</td>
+                          <td class="field-value" id="ocrDOB">1991-04-12 <span class="calc-age" id="ocrAge">(35 yrs)</span></td>
+                          <td class="field-status"><span class="badge-tag tag-pass" id="ocrDOBStatus">Consistent</span></td>
+                        </tr>
+                        <tr>
+                          <td class="field-label">Document Number</td>
+                          <td class="field-value mono-text" id="ocrDocNumber">P204891048</td>
+                          <td class="field-status"><span class="badge-tag tag-pass">Valid</span></td>
+                        </tr>
+                        <tr>
+                          <td class="field-label">Nationality / State</td>
+                          <td class="field-value" id="ocrNationality">United States (USA)</td>
+                          <td class="field-status"><span class="badge-tag tag-pass">Recognized</span></td>
+                        </tr>
+                        <tr>
+                          <td class="field-label">Date of Issue</td>
+                          <td class="field-value" id="ocrIssueDate">2021-05-18</td>
+                          <td class="field-status"><span class="badge-tag tag-pass">Valid</span></td>
+                        </tr>
+                        <tr>
+                          <td class="field-label">Date of Expiry</td>
+                          <td class="field-value" id="ocrExpiryDate">2031-05-17 <span class="calc-validity" id="ocrExpiryDays">(Valid)</span></td>
+                          <td class="field-status"><span class="badge-tag tag-pass" id="ocrExpiryStatus">Active</span></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- MRZ Raw Box -->
+                  <div class="mrz-display-box">
+                    <div class="mrz-box-header">
+                      <span>MACHINE READABLE ZONE (ICAO 9303)</span>
+                      <span class="mrz-check-val" id="mrzCheckDigits">Check digits: OK</span>
+                    </div>
+                    <pre class="mrz-code" id="ocrMRZLines">P<USAJENKINS<<SARAH<<<<<<<<<<<<<<<<<<<<<<<<<&#10;2048910488USA9104128F3105174<<<<<<<<<<<<<<04</pre>
+                  </div>
+                </div>
+
+                <!-- Right: Visual Inspection Focus -->
+                <div class="visual-comparison-column">
+                  <div class="comparison-header">
+                    <span class="comp-title">Document Inspection Snapshot</span>
+                    <span class="comp-badge" id="inspectionBadge">Clean Scan</span>
+                  </div>
+                  <div class="inspection-image-container" id="inspectionSnapshotTarget">
+                    <!-- Cloned snapshot rendered here -->
+                  </div>
+                  <div class="tamper-notes-box" id="tamperNotesBox">
+                    <div class="notes-header">
+                      <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                      <strong id="tamperNotesTitle">Tamper Analysis Insights:</strong>
+                    </div>
+                    <p id="tamperNotesBody" class="notes-body">No anomalous pixel gradients or font kerning distortions detected within the primary bio-data sector.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HUMAN-IN-THE-LOOP OFFICER REVIEW SECTION -->
+            <div class="panel-card officer-decision-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Officer Final Determination (Human-in-the-Loop)</h3>
+                  <span class="panel-subtitle">Authorized personnel must corroborate simulated findings and record formal adjudication.</span>
+                </div>
+                <div class="officer-auth-tag">AUTHORIZED CLEARANCE LEVEL 2</div>
+              </div>
+
+              <div class="officer-decision-body">
+                <!-- Action Decision Buttons -->
+                <div class="decision-buttons-row">
+                  <button type="button" class="decision-btn btn-approve" data-decision="Approved">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span>Approve Credential</span>
+                  </button>
+
+                  <button type="button" class="decision-btn btn-review" data-decision="Needs Secondary Review">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <span>Request Secondary Review</span>
+                  </button>
+
+                  <button type="button" class="decision-btn btn-reject" data-decision="Rejected / Confiscated">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    <span>Reject / Flag Credential</span>
+                  </button>
+                </div>
+
+                <!-- Current Decision Selection Indicator -->
+                <div class="current-selection-row">
+                  <span>Selected Adjudication:</span>
+                  <strong id="selectedDecisionText" class="decision-pill-selected none">None selected yet</strong>
+                </div>
+
+                <!-- Officer Remarks -->
+                <div class="form-group officer-remarks-group">
+                  <label class="form-label" for="officerRemarks">Officer Operational Remarks &amp; Evidence Notes</label>
+                  <div class="remarks-quick-tags">
+                    <button type="button" class="tag-quick" data-tag="Physical security holographic overlay inspected and authentic.">Hologram Verified</button>
+                    <button type="button" class="tag-quick" data-tag="Microprint and guilloche patterns match standard border specs.">Microprint Clean</button>
+                    <button type="button" class="tag-quick" data-tag="Font weight inconsistency observed on birth year digits under 10x magnification.">Font Mismatch Found</button>
+                    <button type="button" class="tag-quick" data-tag="Applicant sent to secondary screening interview desk for further interview.">Escalated to Desk</button>
+                  </div>
+                  <textarea id="officerRemarks" class="form-textarea" rows="3" placeholder="Enter inspection notes, physical loupe observations, or justification for decision..."></textarea>
+                </div>
+
+                <!-- Submit Officer Determination Button -->
+                <div class="decision-submit-row">
+                  <span class="officer-sig-note">Signing Officer: <strong id="signingOfficerName">Off. J. Vance (Badge #BDR-7842)</strong></span>
+                  <button type="button" class="btn btn-primary btn-md" id="submitDecisionBtn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Commit Officer Adjudication
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 3: VERIFICATION HISTORY -->
+        <!-- ============================================== -->
+        <section id="viewHistory" class="page-view">
+          <div class="page-header-row">
+            <div>
+              <h2 class="view-heading">Verification History &amp; Audit Trail</h2>
+              <p class="view-subheading">Comprehensive ledger of screened identity documents with full filter controls and audit export.</p>
+            </div>
+            <div class="page-action-row">
+              <button class="btn btn-outline" id="exportHistoryCsvBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Export CSV
+              </button>
+              <button class="btn btn-secondary" id="historyResetBtn">Reset History Data</button>
+            </div>
+          </div>
+
+          <!-- FILTER CONTROLS BAR -->
+          <div class="panel-card filter-toolbar-card">
+            <div class="filter-controls-row">
+              <!-- Search -->
+              <div class="filter-item search-filter-item">
+                <label class="filter-label" for="historySearchInput">Search Records</label>
+                <div class="input-with-icon">
+                  <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="historySearchInput" class="filter-input" placeholder="Filter by Name, ID, or Doc #...">
+                </div>
+              </div>
+
+              <!-- Status Filter -->
+              <div class="filter-item">
+                <label class="filter-label" for="historyStatusFilter">Status</label>
+                <select id="historyStatusFilter" class="filter-select">
+                  <option value="ALL">All Statuses</option>
+                  <option value="Verified">Verified Only</option>
+                  <option value="Flagged">Flagged Only</option>
+                  <option value="Needs Manual Review">Needs Review</option>
+                </select>
+              </div>
+
+              <!-- Doc Type Filter -->
+              <div class="filter-item">
+                <label class="filter-label" for="historyTypeFilter">Document Type</label>
+                <select id="historyTypeFilter" class="filter-select">
+                  <option value="ALL">All Document Types</option>
+                  <option value="Passport">Passport</option>
+                  <option value="Visa">Visa</option>
+                  <option value="Government ID">Government ID</option>
+                </select>
+              </div>
+
+              <!-- Risk Level Filter -->
+              <div class="filter-item">
+                <label class="filter-label" for="historyRiskFilter">Risk Bracket</label>
+                <select id="historyRiskFilter" class="filter-select">
+                  <option value="ALL">All Risk Brackets</option>
+                  <option value="LOW">Low Risk (&lt; 35)</option>
+                  <option value="MEDIUM">Medium Risk (35-70)</option>
+                  <option value="HIGH">High Risk (&gt; 70)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- HISTORY DATA TABLE -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Audit Records Ledger</h3>
+                <span class="panel-subtitle" id="historyResultCountText">Showing all historical records</span>
+              </div>
+              <div class="table-legend">
+                <span class="legend-dot green"></span> Verified
+                <span class="legend-dot orange"></span> Review
+                <span class="legend-dot red"></span> Flagged
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table" id="historyDataTable">
+                <thead>
+                  <tr>
+                    <th>Doc ID</th>
+                    <th>Document Type</th>
+                    <th>Applicant Name</th>
+                    <th>Nationality</th>
+                    <th>AI Status</th>
+                    <th>Risk Score</th>
+                    <th>Officer Decision</th>
+                    <th>Timestamp</th>
+                    <th class="text-right">Audit</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <!-- Populated by script.js -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Pagination & Footer -->
+            <div class="table-footer-bar">
+              <div class="footer-count" id="historyFooterCount">Showing 1 to 10 of 12 entries</div>
+              <div class="pagination-controls" id="historyPaginationControls">
+                <!-- Injected via script.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 4: REPORTS & ANALYTICS -->
+        <!-- ============================================== -->
+        <section id="viewReports" class="page-view">
+          <div class="page-header-row">
+            <div>
+              <h2 class="view-heading">Intake Analytics &amp; Risk Intelligence</h2>
+              <p class="view-subheading">Aggregated performance metrics, detection distributions, and anomaly breakdown across intake checkpoints.</p>
+            </div>
+            <div class="page-action-row">
+              <button class="btn btn-outline" id="printAnalyticsBtn">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Print Analytics
+              </button>
+            </div>
+          </div>
+
+          <!-- Analytics KPI Summary -->
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Total Documents Processed</span>
+                <span class="metric-icon-badge icon-navy">#</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="repTotalProcessed">1,284</span>
+                <span class="trend-pill trend-up">100% Volume</span>
+              </div>
+              <div class="metric-footer-text">Aggregated multi-channel intake volume</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Verification Success Rate</span>
+                <span class="metric-icon-badge icon-emerald">%</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="repSuccessRate">81.6%</span>
+                <span class="trend-pill trend-emerald">Clean Passes</span>
+              </div>
+              <div class="metric-footer-text">Clean credentials meeting all biometric standards</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Flagged Documents</span>
+                <span class="metric-icon-badge icon-crimson">!</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="repFlaggedTotal">94</span>
+                <span class="trend-pill trend-crimson">Fraud Detected</span>
+              </div>
+              <div class="metric-footer-text">Interception rate of 7.3% across terminals</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span class="metric-label">Manual Reviews Requested</span>
+                <span class="metric-icon-badge icon-amber">?</span>
+              </div>
+              <div class="metric-value-row">
+                <span class="metric-value" id="repManualReviews">142</span>
+                <span class="trend-pill trend-amber">Human Adjudicated</span>
+              </div>
+              <div class="metric-footer-text">Edge cases resolved by screening officers</div>
+            </div>
+          </div>
+
+          <!-- CHARTS GRID -->
+          <div class="charts-two-col-grid">
+            <!-- Chart 1: Verification Outcomes Distribution -->
+            <div class="panel-card chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Verification Outcomes Distribution</h3>
+                  <span class="panel-subtitle">Proportion of verified, flagged, and review outcomes</span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="outcomesDonutCanvas" width="360" height="240"></canvas>
+              </div>
+              <div class="chart-custom-legend" id="outcomesLegend">
+                <!-- Injected via script.js -->
+              </div>
+            </div>
+
+            <!-- Chart 2: Risk Score Distribution -->
+            <div class="panel-card chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Risk Score Distribution (0 - 100)</h3>
+                  <span class="panel-subtitle">Frequency of risk ratings across processed batches</span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="riskDistCanvas" width="360" height="240"></canvas>
+              </div>
+              <div class="chart-custom-legend">
+                <span class="legend-item"><span class="legend-box" style="background:#10b981;"></span> 0-35 (Low)</span>
+                <span class="legend-item"><span class="legend-box" style="background:#f59e0b;"></span> 36-70 (Moderate)</span>
+                <span class="legend-item"><span class="legend-box" style="background:#ef4444;"></span> 71-100 (High)</span>
+              </div>
+            </div>
+
+            <!-- Chart 3: Volume by Document Type -->
+            <div class="panel-card chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Volume by Credential Classification</h3>
+                  <span class="panel-subtitle">Passport vs Visa vs National ID volume</span>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="docTypeBarCanvas" width="360" height="240"></canvas>
+              </div>
+            </div>
+
+            <!-- Chart 4: Anomaly Breakdown -->
+            <div class="panel-card chart-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Detected Tamper &amp; Anomaly Categories</h3>
+                  <span class="panel-subtitle">Incidence of detected fraudulent patterns</span>
+                </div>
+              </div>
+              <div class="anomaly-bars-list">
+                <div class="anomaly-row">
+                  <div class="anomaly-label-line">
+                    <span>MRZ Checksum / Parity Mismatch</span>
+                    <strong>38% (36 cases)</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 38%; background: #ef4444;"></div></div>
+                </div>
+                <div class="anomaly-row">
+                  <div class="anomaly-label-line">
+                    <span>Font Kerning &amp; Typography Alteration</span>
+                    <strong>27% (25 cases)</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 27%; background: #f97316;"></div></div>
+                </div>
+                <div class="anomaly-row">
+                  <div class="anomaly-label-line">
+                    <span>Facial Morphing / Biometric Mismatch</span>
+                    <strong>18% (17 cases)</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 18%; background: #eab308;"></div></div>
+                </div>
+                <div class="anomaly-row">
+                  <div class="anomaly-label-line">
+                    <span>Expired Document / Date Violation</span>
+                    <strong>12% (11 cases)</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 12%; background: #3b82f6;"></div></div>
+                </div>
+                <div class="anomaly-row">
+                  <div class="anomaly-label-line">
+                    <span>Holographic Laminate Artifacting</span>
+                    <strong>5% (5 cases)</strong>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width: 5%; background: #8b5cf6;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RECENT AUDIT LOG / SYSTEM ACTIVITY -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">System Activity &amp; Audit Logs</h3>
+                <span class="panel-subtitle">Chronological ledger of system events, logins, and automated screening triggers</span>
+              </div>
+            </div>
+            <div class="activity-timeline" id="systemActivityTimeline">
+              <!-- Injected dynamically via script.js -->
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 5: SYSTEM SETTINGS -->
+        <!-- ============================================== -->
+        <section id="viewSettings" class="page-view">
+          <div class="page-header-row">
+            <div>
+              <h2 class="view-heading">System Settings &amp; Threshold Configuration</h2>
+              <p class="view-subheading">Configure officer workstation profile, simulated AI screening thresholds, and prototype demo data storage.</p>
+            </div>
+            <div class="page-action-row">
+              <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Officer Profile Settings -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Officer Workstation Credentials</h3>
+                  <span class="panel-subtitle">Authenticated operator identity for audit ledger</span>
+                </div>
+              </div>
+              <div class="form-body">
+                <div class="form-group">
+                  <label class="form-label" for="settingOfficerName">Officer Name</label>
+                  <input type="text" id="settingOfficerName" class="form-input" value="Off. J. Vance">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingBadgeNumber">Badge / Identification Number</label>
+                  <input type="text" id="settingBadgeNumber" class="form-input" value="BDR-7842">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingStation">Assigned Checkpoint / Terminal</label>
+                  <input type="text" id="settingStation" class="form-input" value="Station Alpha • Terminal 2 (Air Border)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="settingClearance">Clearance Classification</label>
+                  <select id="settingClearance" class="form-select">
+                    <option value="Level 2 - Border Screening Officer" selected>Level 2 - Border Screening Officer</option>
+                    <option value="Level 3 - Secondary Inspection Lead">Level 3 - Secondary Inspection Lead</option>
+                    <option value="Level 4 - Forensic Document Specialist">Level 4 - Forensic Document Specialist</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screening Thresholds -->
+            <div class="panel-card">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Simulated Model Sensitivity Thresholds</h3>
+                  <span class="panel-subtitle">Tune anomaly sensitivity and automated risk rating triggers</span>
+                </div>
+              </div>
+              <div class="form-body">
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="form-label" for="highRiskThreshold">High Risk Flagging Threshold</label>
+                    <span class="slider-val" id="highRiskVal">70</span>
+                  </div>
+                  <input type="range" id="highRiskThreshold" min="50" max="95" value="70" class="form-range">
+                  <span class="range-sub">Scores at or above this trigger automatic FLAGGED status.</span>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="form-label" for="manualReviewThreshold">Manual Review Threshold</label>
+                    <span class="slider-val" id="manualReviewVal">35</span>
+                  </div>
+                  <input type="range" id="manualReviewThreshold" min="20" max="65" value="35" class="form-range">
+                  <span class="range-sub">Scores between this and high-risk trigger MANUAL REVIEW status.</span>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <label class="form-label" for="faceMatchThreshold">Biometric Face Match Minimum Confidence</label>
+                    <span class="slider-val" id="faceMatchVal">85%</span>
+                  </div>
+                  <input type="range" id="faceMatchThreshold" min="70" max="99" value="85" class="form-range">
+                  <span class="range-sub">Face matches below this threshold generate a biometric anomaly factor.</span>
+                </div>
+
+                <div class="form-group toggle-group">
+                  <div class="toggle-text">
+                    <label class="form-label" for="autoFlagExpiredToggle">Strict Expiry Enforcement</label>
+                    <span class="range-sub">Instantly mark expired credentials as 'Needs Manual Review'.</span>
+                  </div>
+                  <input type="checkbox" id="autoFlagExpiredToggle" checked class="form-checkbox">
+                </div>
+              </div>
+            </div>
+
+            <!-- Demo Data & LocalStorage Management -->
+            <div class="panel-card full-width">
+              <div class="panel-header">
+                <div>
+                  <h3 class="panel-title">Hackathon Prototype Data Management</h3>
+                  <span class="panel-subtitle">Controls for persisting or resetting local browser demonstration state</span>
+                </div>
+              </div>
+              <div class="storage-management-row">
+                <div class="storage-info">
+                  <p><strong>Storage Status:</strong> Verification audit logs and officer remarks are stored locally in your browser (via <code>localStorage</code>).</p>
+                  <p class="storage-subtext">You can wipe and restore the clean default dataset anytime before your hackathon presentation.</p>
+                </div>
+                <div class="storage-buttons">
+                  <button type="button" class="btn btn-outline" id="exportFullJsonBtn">Export Demo JSON</button>
+                  <button type="button" class="btn btn-danger" id="resetFactoryDataBtn">Reset to Default Demo Data</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- GLOBAL FOOTER -->
+      <footer class="app-footer">
+        <div class="footer-left">
+          <span>AI-Based Fake Identity &amp; Document Screening System • Prototype v2.4</span>
+        </div>
+        <div class="footer-right">
+          <span class="badge-subtle">ACADEMIC &amp; DEMONSTRATION PROTOTYPE</span>
+          <span>Simulated Model Pipeline • Strictly Frontend Prototype</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: DOCUMENT AUDIT INSPECTOR -->
+  <!-- ============================================== -->
+  <div id="auditModal" class="modal-overlay hidden">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          <span class="modal-title" id="modalDocTitle">Document Verification Audit Report</span>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeAuditModalBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBodyContent">
+        <!-- Injected via script.js -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modalPrintBtn">Print Report</button>
+        <button type="button" class="btn btn-primary" id="modalCloseActionBtn">Close Audit View</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- SCRIPT -->
+  <script src="script.js"></script>
+</body>
+</html>
